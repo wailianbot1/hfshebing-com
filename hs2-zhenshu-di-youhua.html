@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HS2 帧数低、画面卡顿怎么优化？PC 端设置与插件排查清单</title>
+<meta name="description" content="HS2 帧数低、画面卡顿怎么优化？PC 端设置与插件排查清单">
+<link rel="canonical" href="https://wailianbot1.github.io/hfshebing-com/hs2-zhenshu-di-youhua.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/hfshebing-com/">资料笔记</a></p>
+<h1>HS2 帧数低、画面卡顿怎么优化？PC 端设置与插件排查清单</h1>
+<p>玩 Honey Select 2（HS2）时，有人会遇到「hs2帧数低」「hs2 studio 为什么帧数低」「hs2显卡占用低」这类问题：画面一顿一顿，转动视角不顺，工作室里拖动人物时尤其明显。帧数低不一定是电脑配置不够，很多时候是设置、后台程序或插件造成的。下面按从简单到复杂的顺序排查。</p>
+<h2>第一步：先看是哪里卡</h2>
+<p>分清卡顿出现的位置，能少走弯路：</p>
+<ul><li>只在工作室里卡，游戏本体流畅：多半和工作室里的光源数量、后期效果或场景物件多少有关。</li><li>游戏本体和工作室都卡：先查画质设置、驱动和后台程序。</li><li>刚装了新插件或新 MOD 之后才开始卡：优先怀疑新加的东西。</li><li>玩一段时间后越来越卡：可能是内存占用累积，重启游戏看看是否恢复。</li></ul>
+<h2>第二步：调整画面设置</h2>
+<p>在游戏启动器或设置里，从影响最大的选项开始往下调：</p>
+<ol><li>分辨率：分辨率越高，显卡负担越大。先降一档，看帧数是否明显提升。</li><li>抗锯齿：高等级抗锯齿比较吃性能，可以先关闭或调低。</li><li>阴影质量和阴影距离：阴影是常见的性能消耗来源，调低后画面变化不大，但帧数可能提升明显。</li><li>后期效果：景深、泛光、环境光遮蔽等效果可以逐个关闭，找出影响最大的那一项。</li><li>垂直同步：如果帧数被锁在固定数值，可以试试关闭垂直同步再比较。</li></ol>
+<p>每改一项就进游戏看一次，不要一次改太多，否则不知道是哪一项起了作用。</p>
+<h2>第三步：检查显卡和后台程序</h2>
+<ul><li>笔记本有独立显卡和集成显卡时，确认游戏使用的是独立显卡。可以在 Windows 的「设置 → 系统 → 屏幕 → 显示卡」里，把游戏程序设为高性能。</li><li>更新显卡驱动到较新的稳定版本。</li><li>关闭浏览器、录屏软件、下载工具等占用显卡或硬盘的后台程序。</li><li>打开任务管理器，看 CPU、内存、显卡哪一项接近占满，针对性处理。</li><li>确认电源模式为「高性能」或「最佳性能」，笔记本插上电源再玩。</li></ul>
+<h2>第四步：排查插件和 MOD</h2>
+<p>整合包通常带有不少插件，个别插件会持续占用性能：</p>
+<ul><li>回想最近新增或更新过哪些插件，把它们暂时移出 BepInEx/plugins 目录，重启游戏比较帧数。</li><li>截图插件如果设置了很高的截图放大倍数，截图瞬间会明显卡顿，可以先调回默认。截图保存位置见<a href="https://hfshebing.com/guide/hs2-jietu-wenjianjia/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=hfshebing-1219">HS2 截图在哪个文件夹、截图快捷键</a>。</li><li>插件报错也可能拖慢游戏。打开 BepInEx/LogOutput.log，看有没有反复出现的 Error。</li><li>人物卡依赖的材质或着色器异常时，画面可能同时出现显示问题和卡顿，可以参考<a href="https://hfshebing.com/guide/hs2-pifu-hei/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=hfshebing-1219">HS2 人物卡导入后皮肤变黑、材质缺失的排查步骤</a>。</li></ul>
+<h2>第五步：工作室里的优化</h2>
+<ul><li>减少场景里的光源数量，尤其是实时阴影光源。</li><li>删除用不到的物件和人物。</li><li>关闭不需要的后期效果。</li><li>场景文件本身如果读取不完整，也可能引起异常，可以重新保存一份场景再读取。</li></ul>
+<h2>第六步：仍然卡顿怎么办</h2>
+<p>如果以上都试过仍然很卡，可以考虑：</p>
+<ul><li>确认电脑配置是否满足游戏推荐要求，内存不足时关闭其他程序。</li><li>把游戏放在固态硬盘上，减少读取时的停顿。</li><li>重新完整解压一份整合包，排除文件损坏或插件混乱。</li><li>换用版本匹配、插件配置合理的完整整合包，主站整理了 Honey Select 2 的完整整合包和版本对照，可以到<a href="https://illusiong.com/118849.html?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">Honey Select 2 完整整合包</a>查看。更多安装和排查文章可以从<a href="https://hfshebing.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=hfshebing-1219">甜蜜选择资源站首页</a>进入。</li></ul>
+<h2>小结</h2>
+<p>帧数低的排查顺序是：先分清卡顿位置 → 调低分辨率、抗锯齿、阴影和后期效果 → 检查显卡选择、驱动和后台程序 → 排查新装插件 → 精简工作室场景。按顺序一项一项试，通常能找到主要原因。</p>
+<p>说明：本文是玩家经验整理，与 ILLUSION、ILLGAMES 无隶属关系。Honey Select 2 仅 PC、无手机版，请在 Windows 电脑上安装使用。</p>
+</body>
+</html>
