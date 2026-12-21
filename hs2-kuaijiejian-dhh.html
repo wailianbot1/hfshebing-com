@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HS2 快捷键一览与打不开 DHH 画质面板怎么排查？</title>
+<meta name="description" content="HS2 快捷键一览与打不开 DHH 画质面板怎么排查？">
+<link rel="canonical" href="https://wailianbot1.github.io/hfshebing-com/hs2-kuaijiejian-dhh.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/hfshebing-com/">资料笔记</a></p>
+<h1>HS2 快捷键一览与打不开 DHH 画质面板怎么排查？</h1>
+<p>玩 Honey Select 2（简称 HS2）的过程中，很多常用功能并没有摆在屏幕明面上，而是藏在键盘快捷键里，比如隐藏界面、切换相机、保存高清截图、呼出插件菜单以及开关 DHH 画质调节面板。不少玩家按着攻略敲了半天键盘却毫无反应，尤其是想调画质时怎么按都打不开 DHH 面板。本文把 HS2 的常用快捷键按场景梳理清楚，并针对「按了快捷键没反应」给出一步步的排查办法。</p>
+<p>说明：Honey Select 2 仅 PC、无手机版。本文为独立整理的图文说明，与 ILLUSION、ILLGAMES 无隶属关系，不附带任何第三方下载链接。</p>
+<h2>一、主界面与 Studio 工作室高频快捷键</h2>
+<p>不同整合包可能会微调个别插件的按键绑定，但以下基础快捷键在绝大多数版本里都是通用的：</p>
+<ul><li><strong>界面与截图类</strong>： - F1：打开 BepInEx 插件设置总菜单（Configuration Manager），几乎所有已加载插件的快捷键都能在这里查看和重设。 - F9 / F11：常用普通截图与高分辨率截图热键（具体以你当前整合包里截图插件的绑定为准）。拍完找不到图片路径时，可查看<a href="https://hfshebing.com/guide/hs2-jietu-wenjianjia/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=hfshebing-1221">HS2 截图文件夹位置说明</a>。 - Space（空格键）：在工作室里常用于隐藏或恢复操作面板，方便全屏预览构图。</li><li><strong>工作室操控类</strong>： - W / E / R：分别对应选中物体或骨骼的移动、旋转、缩放控制轴，是摆姿势和调道具最常用的三键。 - Ctrl + Z / Ctrl + Y：撤销与重做上一步操作。 - Q 或鼠标中键配合拖拽：平移镜头；Alt 加鼠标左键或右键用于旋转和缩放视角。</li><li><strong>画质与扩展类</strong>： - P 键或自定义组合键：部分整合包默认用来呼出 DHH 画质面板（DHH Graphics），也有版本把画质控制整合进了 F5 或 Graphics 独立面板里。</li></ul>
+<h2>二、按下快捷键打不开 DHH 或插件菜单怎么办？</h2>
+<p>如果你按 P 键或 F1 毫无反应，别急着怀疑键盘坏了，按下面五步检查很快就能定位：</p>
+<ol><li><strong>先切回英文输入法</strong>：中文输入法处于激活状态时，单字母热键（尤其是 P、W、E、R）经常会被输入法候选框拦截，导致游戏收不到按键信号。按 Shift 或 Win + Space 切到纯英文模式再试。</li><li><strong>用 F1 查真实的按键绑定</strong>：很多整合包为了防止按键冲突，会把 DHH 的默认热键改掉，甚至在安装时默认勾选了另一套画质插件（例如 Graphics 插件替代 DHH）。先按 F1 打开插件配置总表，在顶部搜索框输入 DHH 或 Graphics，一眼就能确认插件有没有加载以及当前绑定的是哪个键。</li><li><strong>检查笔记本电脑的功能键锁定（Fn Lock）</strong>：在笔记本上直接按 F1、F5、F11，有时触发的是音量或亮度调节而不是功能键，需要同时按住 Fn 键，或在键盘上关闭功能键锁定。</li><li><strong>排查插件文件与运行库是否缺失</strong>：如果连 F1 都打不开，说明 BepInEx 插件框架本身没有成功启动。请检查根目录是否存在 winhttp.dll 与 BepInEx 文件夹，并对照<a href="https://hfshebing.com/guide/hs2-que-dll/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=hfshebing-1221">HS2 缺少 DLL 报错排查清单</a>补齐缺失的系统组件。</li><li><strong>排查画质插件冲突导致的黑屏或发黑</strong>：如果同时启用了 DHH 和 Graphics 两套画质插件，不仅快捷键会互相抢占，还很容易导致画面过暗或人物发黑。建议只保留其中一套，出现渲染异常时参考<a href="https://hfshebing.com/guide/hs2-pifu-hei/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=hfshebing-1221">HS2 皮肤发黑排查指南</a>；若在加载工作室场景时卡住，则配合<a href="https://hfshebing.com/guide/hs2-studio-changjing/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=hfshebing-1221">HS2 工作室场景文件排查指南</a>一起核对。</li></ol>
+<h2>三、延伸资料</h2>
+<p>平时养成先按 F1 核对插件列表的习惯，能省去大半盲目重装的时间。更多 Honey Select 2 整合包版本差异、启动器设置与常见报错整理，可以访问<a href="https://hfshebing.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=hfshebing-1221">甜蜜选择资源站首页</a>，或前往 <a href="https://illusiong.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">illusiong.com</a> 浏览更多 PC 端游戏资料。</p>
+</body>
+</html>
