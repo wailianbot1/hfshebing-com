@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HS2 工作室打不开、卡在加载界面怎么办？Studio 启动失败排查清单</title>
+<meta name="description" content="HS2 工作室打不开、卡在加载界面怎么办？Studio 启动失败排查清单">
+<link rel="canonical" href="https://wailianbot1.github.io/hfshebing-com/hs2-studio-dabukai.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/hfshebing-com/">资料笔记</a></p>
+<h1>HS2 工作室打不开、卡在加载界面怎么办？Studio 启动失败排查清单</h1>
+<p>Honey Select 2（简称 HS2）的 Studio 工作室是摆场景、调姿势、出图的主要工具。有人双击工作室程序后什么反应都没有，有人能看到加载画面却一直卡在那里不动，还有人刚进到工作室界面就闪退回桌面。遇到这种情况，直接重装几十 GB 的整合包既费时又不一定能解决问题。本文把 HS2 工作室打不开、卡在加载界面的常见原因按从易到难的顺序整理成一份排查清单。</p>
+<p>说明：Honey Select 2 与 Honey Select 一代均为独立单机程序，仅 PC、无手机版。本文为个人整理的排查笔记，与 ILLUSION、ILLGAMES 无隶属关系，文中不提供任何第三方下载渠道。</p>
+<h2>一、先确认启动的是哪个程序</h2>
+<p>HS2 的主游戏和工作室是两个不同的可执行文件。主游戏能正常进入，不代表工作室也一定能启动，因为工作室会额外加载场景、道具和地图资源。排查前先确认：</p>
+<ul><li>双击的是工作室对应的程序，而不是主游戏或启动器里的其他入口。</li><li>程序所在目录就是游戏根目录，旁边能看到 BepInEx、UserData、mods 等文件夹。</li><li>整合包解压后没有多套一层目录。如果是从快捷方式启动，右键查看快捷方式指向的实际路径，确认没有指向旧目录或已经被移动的文件夹。</li></ul>
+<h2>二、双击后没有反应</h2>
+<ol><li><strong>看任务管理器</strong>：双击后打开任务管理器，看进程列表里有没有工作室程序。如果进程出现后又很快消失，说明程序启动了但中途退出；如果完全没有出现，多半是被安全软件拦截，或者程序文件不完整。</li><li><strong>检查安全软件</strong>：部分安全软件会误拦带插件的游戏程序。可以把游戏目录加入信任列表后再试，操作前确认文件来源可靠。</li><li><strong>检查路径</strong>：路径里如果有特殊符号、过长的层级或中文乱码，可能导致启动失败。建议把游戏放在非系统盘的简洁英文路径下。</li><li><strong>以管理员身份运行</strong>：如果游戏放在需要权限的目录，普通方式启动可能没有写入权限，可以尝试右键选择以管理员身份运行。</li></ol>
+<h2>三、卡在加载界面</h2>
+<p>卡在加载界面，通常是工作室在加载大量 MOD 或读取缓存时出了问题：</p>
+<ol><li><strong>耐心等待第一次加载</strong>：新装或刚更新过 MOD 的整合包，第一次启动工作室需要重建缓存，等待时间会明显变长。可以观察硬盘灯是否一直在闪，如果硬盘仍在读取，就先不要强制关闭。</li><li><strong>重建插件缓存</strong>：如果长时间没有进展，退出程序后删除 BepInEx\cache 文件夹，再重新启动，让插件重新扫描 mods 里的内容。</li><li><strong>排查最近新增的 MOD</strong>：回想最近是否往 mods 里加了新的场景、地图或道具。可以把最近新增的文件暂时移出 mods，再启动工作室测试。如果移出后能正常进入，说明问题出在这批文件里，可以逐个放回定位。</li><li><strong>检查重复或冲突的 MOD</strong>：同名或同编号的 MOD 同时存在时，可能导致加载卡住。查看 BepInEx\LogOutput.log，搜索 Error、Warning，看是否有某个文件反复报错。</li><li><strong>运行库缺失</strong>：缺少 Visual C++ 运行库或关键动态链接库时，工作室也可能停在加载阶段，可以对照 <a href="https://hfshebing.com/guide/hs2-que-dll/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=hfshebing-1222">HS2 缺少 DLL 的排查清单</a> 检查基础环境。</li></ol>
+<h2>四、进入工作室后闪退或场景异常</h2>
+<ul><li><strong>进入后不久闪退</strong>：常见原因是显存或内存不足。关闭其他占用资源的程序，降低画质设置后再试。</li><li><strong>能进入但读取场景卡后是空场景</strong>：多半是场景依赖的 MOD 缺失，或者场景卡文件被压缩过，可以参考 <a href="https://hfshebing.com/guide/hs2-studio-changjing/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=hfshebing-1222">HS2 工作室场景文件与加载排查</a>。</li><li><strong>人物或物品显示发黑、材质丢失</strong>：可以参考 <a href="https://hfshebing.com/guide/hs2-pifu-hei/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=hfshebing-1222">HS2 皮肤变黑与材质缺失排查</a>。</li><li><strong>出图后找不到截图</strong>：可以看 <a href="https://hfshebing.com/guide/hs2-jietu-wenjianjia/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=hfshebing-1222">HS2 截图文件夹位置说明</a>。</li></ul>
+<h2>五、延伸阅读</h2>
+<p>如果按上面的顺序仍然打不开工作室，建议把 BepInEx\LogOutput.log 里的报错内容记下来，再对照版本说明查找原因，避免盲目重装。更多 Honey Select 2 的版本对照和常见报错整理，可以到 <a href="https://hfshebing.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=hfshebing-1222">甜蜜选择资源站首页</a> 查看，也可以前往 <a href="https://illusiong.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">illusiong.com</a> 了解 PC 端版本汇总信息。如果查阅海外资料时遇到网页打不开的情况，可以参考 <a href="https://xiaoyaog.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">xiaoyaog.com</a> 的网络工具说明。</p>
+</body>
+</html>
