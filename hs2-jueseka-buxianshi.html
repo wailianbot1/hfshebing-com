@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HS2 角色卡放对了但不显示怎么办？人物卡导入路径与读取太慢排查</title>
+<meta name="description" content="HS2 角色卡放对了但不显示怎么办？人物卡导入路径与读取太慢排查">
+<link rel="canonical" href="https://wailianbot1.github.io/hfshebing-com/hs2-jueseka-buxianshi.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/hfshebing-com/">资料笔记</a></p>
+<h1>HS2 角色卡放对了但不显示怎么办？人物卡导入路径与读取太慢排查</h1>
+<p>玩 PC 端 Honey Select 2（HS2）BetterRepack 整合包时，导入他人分享的角色卡（人物卡）是最常用的功能之一。但不少玩家反馈：明明把 PNG 图片放进了 UserData/chara 目录，打开游戏却完全看不到这张角色卡；或者列表中能看到缩略图，可每次切换分类、读取人物卡都要卡上十几秒甚至直接无响应。本文结合 PC 端常见实操问题，梳理一套从目录核对到性能优化的完整排查流程。</p>
+<p>先说明两项基础信息：本指南仅供技术排查参考，与 ILLUSION、ILLGAMES 无隶属关系；同时，HS2 与各类整合包均仅 PC、无手机版，下文提到的路径、插件与快捷键均适用于 Windows 电脑端。</p>
+<h2>一、角色卡放对了目录，为什么还是不显示？</h2>
+<p>出现「文件已经放进去，但游戏列表里找不到」的情况，九成以上是下面五个原因造成的：</p>
+<ol><li><strong>性别子目录放反了</strong>：HS2 的角色卡目录严格区分男女，女角色卡必须放在 UserData/chara/female，男角色卡必须放在 UserData/chara/male。如果把图片直接扔在 UserData/chara 根目录，或者放进了相反的性别文件夹，游戏列表都不会扫描出来。</li><li><strong>把普通截图当成了角色卡，或图片经过二次压缩</strong>：真正的 HS2 角色卡虽然外观是 PNG 图片，但在图片尾部封装了完整的角色数据块。如果这张图经过聊天软件默认压缩、网页转存为 JPG/WebP 后再强行改后缀为 PNG，尾部数据就会全部丢失，游戏自然无法识别。最简单的判断方法是看文件体积和来源——经过压缩的图片往往丢失元数据，必须使用保留原始数据的未压缩 PNG 文件。</li><li><strong>把工作室场景卡或服装卡放进了角色卡目录</strong>：场景卡应放在 UserData/Studio/scene，服装卡应放在 UserData/coordinate，它们和人物卡虽然都是 PNG，但数据结构完全不同，放进 chara 文件夹里不会显示。如果你本身想加载的是带人物和布景的完整场景，请改用 Studio 模式，并参考 <a href="https://hfshebing.com/guide/hs2-studio-changjing/?utm_source=github&amp;utm_campaign=hfshebing-1223">HS2 工作室场景加载与依赖排查</a>。</li><li><strong>放进了错误的游戏版本目录</strong>：部分玩家电脑里同时装了 Honey Select 一代、HS2 或其他同引擎作品，如果把不兼容版本的角色卡放进来，或者把文件放进了旧备份目录而非当前启动的目录，也会导致列表为空。</li><li><strong>筛选器或分类插件过滤掉了卡片</strong>：如果你安装了角色卡分类或搜索插件，注意检查列表顶部的关键词搜索框、标签筛选器是否残留了上次的筛选条件，清空筛选后重新刷新列表即可。</li></ol>
+<h2>二、读取人物卡太慢、加载不全或角色异常怎么办</h2>
+<p>如果角色卡能看到，但点开读取极慢，或者读出来之后缺头发、少衣服、皮肤发黑，可以按这四步处理：</p>
+<ol><li><strong>核对缺失的 zipmod 依赖</strong>：精美的角色卡通常依赖大量第三方发型、服装、饰品和身形插件。当你的 mods 目录里缺少对应资源时，系统会反复检索索引并在左上角提示缺失项，不仅拖慢加载速度，还会导致角色光头或穿默认基础服装。按报错提示补齐对应的基础插件包，速度会快很多。</li><li><strong>检查系统运行库与磁盘读写</strong>：如果每次读取都会伴随短暂卡死甚至直接闪退，先对照 <a href="https://hfshebing.com/guide/hs2-que-dll/?utm_source=github&amp;utm_campaign=hfshebing-1223">HS2 缺少 DLL 与运行库排查指南</a> 确认电脑的 VC++ 与 DirectX 组件完整；同时尽量将游戏与庞大的 mods 文件夹放在固态硬盘（SSD）上，避免机械硬盘随机读取瓶颈。</li><li><strong>处理读取后皮肤发黑或面部贴图错位</strong>：部分角色卡绑定了特定的皮肤叠加贴图或 DHH 光照参数，在换环境后容易出现脸黑、身体发灰的问题。这类材质与光影故障可以按照 <a href="https://hfshebing.com/guide/hs2-pifu-hei/?utm_source=github&amp;utm_campaign=hfshebing-1223">HS2 皮肤变黑与贴图参数排查</a> 逐项还原。</li><li><strong>整理过多角色卡与截图文件</strong>：当 chara 目录里一次性塞进上千张卡片时，游戏每次打开列表都要扫描全部缩略图，卡顿会非常明显。建议按风格建立子文件夹分类存放，不常用的先移出游戏目录做归档；顺手整理日常截图时，若忘记默认保存位置，可查阅 <a href="https://hfshebing.com/guide/hs2-jietu-wenjianjia/?utm_source=github&amp;utm_campaign=hfshebing-1223">HS2 截图在哪个文件夹与输出路径说明</a>。</li></ol>
+<h2>三、延伸排障与版本参考</h2>
+<p>想了解更多 HS2 整合包版本差异、常用目录结构与常见报错处理，可以前往 <a href="https://hfshebing.com/?utm_source=github&amp;utm_campaign=hfshebing-1223">甜蜜选择资源站首页</a> 系统查阅，也可以访问 <a href="https://illusiong.com?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">IllusionG 资料站</a> 查看更多游戏专题说明。若在查阅海外插件更新日志或排障文档时遇到网络受限或加载超时，可使用 <a href="https://xiaoyaog.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1219">逍遥阁网络工具</a> 保持顺畅访问。</p>
+</body>
+</html>
