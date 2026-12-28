@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HS2 手柄怎么用？手柄控制、按键设置与手柄无反应排查</title>
+<meta name="description" content="HS2 手柄怎么用？手柄控制、按键设置与手柄无反应排查">
+<link rel="canonical" href="https://wailianbot1.github.io/hfshebing-com/hs2-shoubing.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/hfshebing-com/">资料笔记</a></p>
+<h1>HS2 手柄怎么用？手柄控制、按键设置与手柄无反应排查</h1>
+<p>在 PC 端玩 Honey Select 2（HS2）BetterRepack 整合包时，有人习惯用手柄操作，会搜索「HS2 手柄」「HS2 手柄控制」。实际使用时，常见问题包括：插上手柄后游戏没有反应，按键对应关系和预期不一样，镜头移动太快或太慢，或者手柄和键盘同时操作时互相干扰。本文按「先确认电脑识别手柄，再确认游戏是否支持手柄，然后调整按键，最后排查冲突」的顺序，整理一套面向 Windows 电脑端的处理思路。</p>
+<p>先说明两点：本文仅为 PC 端手柄操作与排障经验整理，与 ILLUSION、ILLGAMES 无隶属关系；HS2 及各类整合包仅 PC、无手机版，下文的设置、插件和按键都针对 Windows 电脑。</p>
+<h2>一、先确认电脑识别了手柄</h2>
+<p>手柄没有反应时，先排除连接问题：</p>
+<ol><li>用 USB 线连接手柄，或者确认无线手柄已经配对成功。</li><li>在 Windows 的「设置」或控制面板的设备列表里，查看手柄是否出现。</li><li>打开 Windows 的游戏控制器设置，进入属性页面，按下手柄按键，看对应的指示是否亮起。</li></ol>
+<p>如果系统里都看不到手柄，先更换 USB 接口或数据线，或者更新手柄驱动，再进入游戏测试。</p>
+<h2>二、确认游戏是否支持手柄</h2>
+<p>HS2 原版主要以键盘和鼠标操作为主，手柄支持取决于整合包是否带有相关插件，或者是否使用了手柄映射工具：</p>
+<ul><li>查看整合包的插件列表，确认是否包含手柄相关插件。插件一般放在 BepInEx/plugins 文件夹里。</li><li>如果整合包没有手柄插件，可以使用通用的手柄映射工具，把手柄按键映射成键盘按键和鼠标移动。</li><li>映射时建议先设置常用操作，例如移动、确认、取消和镜头旋转，再逐步补充其他按键。</li></ul>
+<p>如果启动游戏时日志提示缺少文件或插件加载失败，可以参考 <a href="https://hfshebing.com/guide/hs2-que-dll/?utm_source=github&amp;utm_campaign=hfshebing-1228">HS2 缺少 DLL 与运行库排查指南</a> 核对依赖。</p>
+<h2>三、按键对应关系不对</h2>
+<p>手柄能用，但按键功能和预期不一致时：</p>
+<ol><li>打开手柄插件或映射工具的配置，查看每个按键对应的功能。</li><li>注意区分游戏本体、捏人界面和工作室的操作，不同界面的按键作用可能不同。</li><li>修改后保存配置并重启游戏。修改前先备份配置文件。</li></ol>
+<p>游戏本身的快捷键和手柄映射容易混淆，键盘快捷键的说明可以查看 <a href="https://hfshebing.com/guide/hs2-dhh-kuaijiejian/?utm_source=github&amp;utm_campaign=hfshebing-1228">HS2 快捷键一览与 DHH 画质面板排查</a>。</p>
+<h2>四、镜头移动太快或太慢</h2>
+<p>用手柄右摇杆控制镜头时，如果转动太快或太慢，可以在映射工具里调整摇杆灵敏度或死区。死区设置过小，摇杆轻微偏移就会触发移动；死区过大，则需要推很多才会响应。每次只调整一项，调整后进入游戏测试。</p>
+<p>如果镜头本身无法移动、视角不能转动，和手柄无关，需要另行排查视角设置。画面卡顿导致操作不跟手时，可以对照 <a href="https://hfshebing.com/guide/hs2-zhenshu-di/?utm_source=github&amp;utm_campaign=hfshebing-1228">HS2 帧数低与画面卡顿优化清单</a> 调整画质。</p>
+<h2>五、手柄与键盘冲突</h2>
+<p>同时使用手柄和键盘时，可能出现操作重复或失灵：</p>
+<ul><li>关闭其他会占用手柄的程序，例如某些游戏平台的手柄支持功能。</li><li>确认只有一个映射工具在运行，多个工具同时映射会造成按键重复。</li><li>无线手柄电量不足时可能断续失灵，可以更换电池或充电后再试。</li></ul>
+<h2>六、工作室与其他场景</h2>
+<p>在工作室里用手柄操作时，如果场景加载不全，可以参考 <a href="https://hfshebing.com/guide/hs2-studio-changjing/?utm_source=github&amp;utm_campaign=hfshebing-1228">HS2 工作室场景加载与配置整理</a>。加载人物后皮肤发黑，可以对照 <a href="https://hfshebing.com/guide/hs2-pifu-hei/?utm_source=github&amp;utm_campaign=hfshebing-1228">HS2 皮肤变黑与贴图材质排查</a>。用手柄截图后找不到图片位置，可以查看 <a href="https://hfshebing.com/guide/hs2-jietu-wenjianjia/?utm_source=github&amp;utm_campaign=hfshebing-1228">HS2 截图在哪个文件夹与输出路径说明</a>。不同版本整合包的插件组成略有差异，想对照版本说明，可以前往 <a href="https://hfshebing.com/?utm_source=github&amp;utm_campaign=hfshebing-1228">甜蜜选择资源站首页</a>，也可以访问 <a href="https://illusiong.com/?utm_source=github&amp;utm_campaign=hfshebing-1228">IllusionG 资料站</a> 查看更多游戏专题。查阅海外手柄插件说明时，如果页面加载缓慢或打不开，可以借助 <a href="https://xiaoyaog.com/?utm_source=github&amp;utm_campaign=hfshebing-1228">逍遥阁网络加速工具</a> 保持连接稳定。</p>
+</body>
+</html>
